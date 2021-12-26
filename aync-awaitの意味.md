@@ -6,7 +6,7 @@
 - async/awaitの使い方を理解する
 
 ## 非同期処理とは？
-- 同期処理とは、ソースコードに書かれている命令文を上から1つ1つ順に処理していくこと(処理を1つずつ行われる)
+- 同期処理とは、ソースコードに書かれている命令文を上から1つ1つ順に処理していくこと(処理が1つずつ行われる)
 - 非同期処理とは、順番に処理をしていく中で1つの処理の終了を待たずに次の処理を行うこと(同時に2つの処理が行われる)
 
 ## async
@@ -35,14 +35,20 @@ rejectは関数の実行に失敗した時に実行される
 ## await
 - 非同期処理が完了するまで他の処理を待機させる(Promiseの結果が返されるまで待機)
 - 非同期関数(async関数)内でしか使用できない
+- axiosで外部APIを実行して、データを取得する時によく利用する
 ```js
 const call = () => {
-  console.log('second')
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve('second')
+    }, 2000)
+  })
 }
 
 const test = async () => {
   console.log('first')
-  await call()
+  const second = await call()
+  console.log(second)
   console.log('third')
 }
 

@@ -1,1 +1,3 @@
-Welcome to the YoutubeDataApi wiki!
+# 概要
+開発時に学んだことや気づいたことをまとめる
+メモ帳的なやつ
